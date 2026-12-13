@@ -1,19 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { lessons } from '../../course';
+import { getLessons } from '../../course';
 import LessonPlayer from '../lesson-player';
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return lessons.map(({ slug }) => ({ slug }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const lessons = await getLessons();
   const lesson = lessons.find((entry) => entry.slug === slug);
   if (!lesson) notFound();
   return {
@@ -25,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LessonPage({ params }: Props) {
   const { slug } = await params;
+  const lessons = await getLessons();
   const index = lessons.findIndex((entry) => entry.slug === slug);
   if (index === -1) notFound();
   const lesson = lessons[index];
@@ -46,7 +42,7 @@ export default async function LessonPage({ params }: Props) {
         </p>
       </div>
       <LessonPlayer
-        key={slug}
+        key={lesson.id + ':' + lesson.version}
         lesson={lesson}
         next={next && { slug: next.slug, title: next.title }}
       />

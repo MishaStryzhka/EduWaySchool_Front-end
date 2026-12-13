@@ -15,7 +15,7 @@ export default function LessonPlayer({
   next?: Pick<Lesson, 'slug' | 'title'>;
 }) {
   const { dialogue, questions } = lesson;
-  const storageKey = `eduway:${lesson.slug}:v1`;
+  const storageKey = `eduway:${lesson.id}:v${lesson.version}`;
   const [step, setStep] = useState<Step>(0);
   const [ready, setReady] = useState(false);
   const [choice, setChoice] = useState<number | null>(null);
@@ -27,14 +27,18 @@ export default function LessonPlayer({
 
   useEffect(() => {
     try {
-      const value = localStorage.getItem(storageKey);
+      const value =
+        localStorage.getItem(storageKey) ??
+        (lesson.version === 1
+          ? localStorage.getItem(`eduway:${lesson.slug}:v1`)
+          : null);
       if (value === '1' || value === '2' || value === '3')
         setStep(Number(value) as Step);
     } catch {
       /* Storage is optional for guests. */
     }
     setReady(true);
-  }, [storageKey]);
+  }, [storageKey, lesson.slug, lesson.version]);
 
   useEffect(() => {
     if (shouldFocus.current) heading.current?.focus();
@@ -82,7 +86,7 @@ export default function LessonPlayer({
             controls
             preload="metadata"
             aria-label={`Діалог чеською · ${lesson.title}`}
-            src={`/audio/${lesson.slug}.mp3`}
+            src={lesson.audio ?? `/audio/${lesson.slug}.mp3`}
           />
           <details className="transcript">
             <summary>Текст діалогу та переклад</summary>
