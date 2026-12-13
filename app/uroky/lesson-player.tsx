@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Lesson } from '../course';
 
-type Step = 0 | 1 | 2 | 3;
+import { readProgress, saveProgress, type Step } from '../progress';
 const stepNames = ['Слухання', 'Відповідь', 'Практика'];
 
 export default function LessonPlayer({
@@ -15,7 +15,7 @@ export default function LessonPlayer({
   next?: Pick<Lesson, 'slug' | 'title'>;
 }) {
   const { dialogue, questions } = lesson;
-  const storageKey = `eduway:${lesson.id}:v${lesson.version}`;
+  const progress = useRef<ReturnType<typeof readProgress>>(null);
   const [step, setStep] = useState<Step>(0);
   const [ready, setReady] = useState(false);
   const [choice, setChoice] = useState<number | null>(null);
@@ -26,19 +26,10 @@ export default function LessonPlayer({
   const shouldFocus = useRef(false);
 
   useEffect(() => {
-    try {
-      const value =
-        localStorage.getItem(storageKey) ??
-        (lesson.version === 1
-          ? localStorage.getItem(`eduway:${lesson.slug}:v1`)
-          : null);
-      if (value === '1' || value === '2' || value === '3')
-        setStep(Number(value) as Step);
-    } catch {
-      /* Storage is optional for guests. */
-    }
+    progress.current = readProgress(lesson);
+    setStep(progress.current?.step ?? 0);
     setReady(true);
-  }, [storageKey, lesson.slug, lesson.version]);
+  }, [lesson]);
 
   useEffect(() => {
     if (shouldFocus.current) heading.current?.focus();
@@ -51,11 +42,7 @@ export default function LessonPlayer({
     setShowSample(false);
     setReply('');
     setStep(next);
-    try {
-      localStorage.setItem(storageKey, String(next));
-    } catch {
-      /* The lesson still works. */
-    }
+    progress.current = saveProgress(lesson, next, progress.current);
   }
 
   const q = step < 2 ? questions[step] : null;
@@ -141,8 +128,16 @@ export default function LessonPlayer({
           ) : (
             <button
               className="action"
-              disabled={choice === null || !ready}
-              onClick={() => setChecked(true)}
+              disabled={choice === null || !ready || checked}
+              onClick={() => {
+                progress.current = saveProgress(
+                  lesson,
+                  step,
+                  progress.current,
+                  true
+                );
+                setChecked(true);
+              }}
             >
               Перевірити
             </button>
