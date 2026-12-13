@@ -1,5 +1,10 @@
 [
   {
+    "id": "lesson-001",
+    "version": 1,
+    "courseId": "daily-conversations",
+    "moduleId": "module-001",
+    "order": 1,
     "slug": "domluvit-si-termin",
     "title": "Домовитися про час",
     "subtitle": "Domluvíme se na termínu",
@@ -71,6 +76,11 @@
     "translation": "Чи підходить вам вівторок о десятій?"
   },
   {
+    "id": "lesson-002",
+    "version": 1,
+    "courseId": "daily-conversations",
+    "moduleId": "module-001",
+    "order": 2,
     "slug": "predstavit-se-kolegovi",
     "title": "Представитися колезі",
     "subtitle": "Představím se",
@@ -147,6 +157,11 @@
     "translation": "Приємно познайомитися, я Петр."
   },
   {
+    "id": "lesson-003",
+    "version": 1,
+    "courseId": "daily-conversations",
+    "moduleId": "module-001",
+    "order": 3,
     "slug": "zeptat-se-na-cestu",
     "title": "Запитати дорогу",
     "subtitle": "Zeptám se na cestu",
@@ -223,6 +238,11 @@
     "translation": "На якій зупинці мені вийти?"
   },
   {
+    "id": "lesson-004",
+    "version": 1,
+    "courseId": "daily-conversations",
+    "moduleId": "module-001",
+    "order": 4,
     "slug": "zavolat-do-skolky",
     "title": "Зателефонувати в садочок",
     "subtitle": "Zavolám do školky",
@@ -299,6 +319,11 @@
     "translation": "Донька сьогодні не прийде в садочок."
   },
   {
+    "id": "lesson-005",
+    "version": 1,
+    "courseId": "daily-conversations",
+    "moduleId": "module-001",
+    "order": 5,
     "slug": "popsat-zavadu",
     "title": "Повідомити про несправність",
     "subtitle": "Popíšu závadu",
@@ -375,6 +400,11 @@
     "translation": "У ванній під умивальником тече вода."
   },
   {
+    "id": "lesson-006",
+    "version": 1,
+    "courseId": "daily-conversations",
+    "moduleId": "module-001",
+    "order": 6,
     "slug": "napsat-zakaznikovi",
     "title": "Попередити клієнта про запізнення",
     "subtitle": "Napíšu zákazníkovi",
