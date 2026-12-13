@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import LessonList from './lesson-list';
-import { lessonPath } from './course';
+import { getLessons } from './course';
 
-export default function Home() {
+export default async function Home() {
+  const [first] = await getLessons();
+  const lessonPath = first ? '/uroky/' + first.slug : '/uroky';
   return (
     <main id="main" className="site-width">
       <section className="hero">
@@ -23,7 +25,8 @@ export default function Home() {
             власну відповідь.
           </p>
           <Link className="action" href={lessonPath}>
-            Почати перший урок <span aria-hidden="true">↗</span>
+            {first ? 'Почати перший урок' : 'До каталогу'}{' '}
+            <span aria-hidden="true">↗</span>
           </Link>
           <p className="small-note">Безкоштовно · без реєстрації</p>
         </div>
